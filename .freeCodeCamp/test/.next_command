@@ -1,0 +1,193 @@
+builtin unset VSCODE_INJECTION
+[ -z "$VSCODE_SHELL_INTEGRATION" ]
+[ -n "${VSCODE_ENV_REPLACE:-}" ]
+[ -n "${VSCODE_ENV_PREPEND:-}" ]
+[ -n "${VSCODE_ENV_APPEND:-}" ]
+[ -z "${VSCODE_PYTHON_AUTOACTIVATE_GUARD:-}" ]
+export VSCODE_PYTHON_AUTOACTIVATE_GUARD=1
+[ -n "${VSCODE_PYTHON_BASH_ACTIVATE:-}" ]
+__vsc_regex_environment="^CYGWIN*|MINGW*|MSYS*"
+[[ "$(uname -s)" =~ $__vsc_regex_environment ]]
+__vsc_is_windows=0
+__vsc_regex_histcontrol=".*(erasedups|ignoreboth|ignoredups).*"
+[[ "${HISTCONTROL:-}" =~ $__vsc_regex_histcontrol ]]
+__vsc_history_verify=1
+builtin unset __vsc_regex_environment
+builtin unset __vsc_regex_histcontrol
+__vsc_initialized=0
+__vsc_original_PS1="$PS1"
+__vsc_original_PS2="$PS2"
+__vsc_custom_PS1=""
+__vsc_custom_PS2=""
+__vsc_in_command_execution="1"
+__vsc_current_command=""
+__vsc_nonce="$VSCODE_NONCE"
+unset VSCODE_NONCE
+__vsc_stable="$VSCODE_STABLE"
+unset VSCODE_STABLE
+[ "$__vsc_stable" = "0" ]
+[ -n "$STARSHIP_SESSION_KEY" ]
+[ -n "$POSH_SESSION_ID" ]
+builtin printf '\e]633;P;HasRichCommandDetection=True\a'
+[[ -n "${bash_preexec_imported:-}" ]]
+__vsc_dbg_trap="$(__vsc_get_trap DEBUG)"
+[[ -z "$__vsc_dbg_trap" ]]
+[[ "$__vsc_dbg_trap" != '__vsc_preexec "$_"' && "$__vsc_dbg_trap" != '__vsc_preexec_all "$_"' ]]
+trap '__vsc_preexec_all "$_"' DEBUG
+__vsc_original_prompt_command=${PROMPT_COMMAND:-}
+mkdir number_guessing_game
+cd number_guessing_game
+touch number_guess.sh
+alias
+chmod +x number_guess.sh
+psql --username=freecodecamp --dbname=postgres
+__vsc_prompt_cmd_original
+git init
+git add number_guess.sh
+git commit -m "Initial commit"
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+echo "# Number Guessing Game" > README.md
+git add README.md
+git commit -m "feat: Add README file"
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+git add number_guess.sh
+git commit -m "fix: Trim username input to prevent issues with spaces"
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+git add number_guess.sh
+git commit -m "feat: Add database connection validation"
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+git add number_guess.sh
+git commit -m "test: Complete script with all user stories"
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+A bash-based number guessing game that stores user statistics in a PostgreSQL database.
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+- Random number generation between 1 and 1000
+- User statistics tracking
+- Guess validation
+- Persistent score tracking
+- User-friendly prompts
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+1. Create the PostgreSQL database as described in the instructions
+2. Make the script executable: `chmod +x number_guess.sh`
+3. Run the script: `./number_guess.sh`
+git checkout -b main 2> /dev/null
+git add .
+git commit -m "chore: Final cleanup and documentation"
+psql --username=freecodecamp --dbname=postgres
+git add number_guess.sh
+git commit -m "fix: Correct user statistics display and database queries"
+git log --online
+git log --oneline
+__vsc_prompt_cmd_original
+git branch -D master
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+echo -e "\n# Generate random number between 1 and 1000 (inclusive)" >> number_guess.sh
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+grep -q "secret_number=\$(( RANDOM % 1000 + 1 ))" number_guess.sh
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+git add number_guess.sh
+git commit -m "docs: Add comment explaining random number generation"
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+git log --oneline
+cat number_guess.sh
+git log --oneline
+__vsc_prompt_cmd_original
+git commit --amend -m "fix: Add comment explaining random number generation"
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+git log --oneline
+__vsc_prompt_cmd_original
+cat > test_script.sh <<'EOF' #!/bin/bash echo "Test script for number guessing game" echo "Run ./number_guess.sh to play the game" EOF
+__vsc_prompt_cmd_original
+chmod +x test_script.sh
+git add test_script.sh
+git commit -m "test: Add test script for game verification"
+chmod +x test_script.sh
+git add test_script.sh
+git commit -m "test: Add test script for game verification"
+git log --oneline
+cat > number_guess.sh <<'EOF' #!/bin/bash PSQL="psql --username=freecodecamp --dbname=number_guess -t --no-align -c" echo "Enter your username:" read username # Clean username - remove extra spaces and limit to 22 chars username=$(echo "$username" | sed 's/^ *//;s/ *$//') if [[ ${#username} -gt 22 ]]; then username="${username:0:22}" fi # Check if user exists USER_ID=$($PSQL "SELECT user_id FROM users WHERE username='$username'") if [[ -z "$USER_ID" ]]; then # New user $PSQL "INSERT INTO users(username) VALUES('$username')" > /dev/null 2>&1 echo "Welcome, $username! It looks like this is your first time here." else # Existing user GAMES_PLAYED=$($PSQL "SELECT COUNT(*) FROM games WHERE user_id=$USER_ID") BEST_GAME=$($PSQL "SELECT COALESCE(MIN(guesses), 0) FROM games WHERE user_id=$USER_ID") echo "Welcome back, $username! You have played $GAMES_PLAYED games, and your best game took $BEST_GAME guesses." fi # Generate random number SECRET=$(( RANDOM % 1000 + 1 )) ATTEMPTS=0 echo "Guess the secret number between 1 and 1000:" while true; do read GUESS # Check if it's an integer if [[ ! "$GUESS" =~ ^[0-9]+$ ]]; then echo "That is not an integer, guess again:" continue fi ((ATTEMPTS++)) if (( GUESS < SECRET )); then echo "It's higher than that, guess again:" elif (( GUESS > SECRET )); then echo "It's lower than that, guess again:" else # Save game $PSQL "INSERT INTO games(user_id, guesses, secret_number) VALUES($USER_ID, $ATTEMPTS, $SECRET)" > /dev/null 2>&1 echo "You guessed it in $ATTEMPTS tries. The secret number was $SECRET. Nice job!" break fi done EOF
+__vsc_prompt_cmd_original
+chmod +x number_guess.sh
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+psql --username=freecodecamp --dbname=postgres -c "DROP DATABASE IF EXISTS number_guess; CREATE DATABASE number_guess;" > /dev/null 2>&1
+__vsc_prompt_cmd_original
+psql --username=freecodecamp --dbname=number_guess -c " CREATE TABLE users ( user_id SERIAL PRIMARY KEY, username VARCHAR(22) NOT NULL UNIQUE ); CREATE TABLE games ( game_id SERIAL PRIMARY KEY, user_id INT NOT NULL, guesses INT NOT NULL, secret_number INT NOT NULL, played_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE );" > /dev/null 2>&1
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+echo "=== Testing new user ==="
+echo -e "TestUser123\n"
+__vsc_prompt_cmd_original
+echo -e "\n=== Testing returning user ==="
+echo -e "TestUser123\n"
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+echo -e "\n=== Creating user with game history ==="
+psql --username=freecodecamp --dbname=number_guess -c " INSERT INTO users(username) VALUES ('PlayerOne') ON CONFLICT DO NOTHING; INSERT INTO games(user_id, guesses, secret_number) VALUES ((SELECT user_id FROM users WHERE username='PlayerOne'), 5, 100); INSERT INTO games(user_id, guesses, secret_number) VALUES ((SELECT user_id FROM users WHERE username='PlayerOne'), 3, 200); " > /dev/null 2>&1
+__vsc_prompt_cmd_original
+echo -e "\n=== Testing user with 2 games ==="
+echo -e "PlayerOne\n"
+cat > number_guess.sh <<'EOF' #!/bin/bash PSQL="psql --username=freecodecamp --dbname=number_guess -t --no-align -c" echo "Enter your username:" read username # Clean username username=$(echo "$username" | xargs) if [[ ${#username} -gt 22 ]]; then username="${username:0:22}" fi # Check if user exists and get user_id USER_ID=$($PSQL "SELECT user_id FROM users WHERE username='$username'") if [[ -z "$USER_ID" ]]; then # New user - insert and get the new ID $PSQL "INSERT INTO users(username) VALUES('$username')" > /dev/null 2>&1 USER_ID=$($PSQL "SELECT user_id FROM users WHERE username='$username'") echo "Welcome, $username! It looks like this is your first time here." else # Existing user - get games_played and best_game GAMES_PLAYED=$($PSQL "SELECT COUNT(*) FROM games WHERE user_id=$USER_ID") # Get best game (minimum guesses) - use 0 if no games BEST_GAME=$($PSQL "SELECT MIN(guesses) FROM games WHERE user_id=$USER_ID") # If BEST_GAME is empty (null), set it to 0 if [[ -z "$BEST_GAME" ]]; then BEST_GAME=0 fi echo "Welcome back, $username! You have played $GAMES_PLAYED games, and your best game took $BEST_GAME guesses." fi # Generate random number SECRET=$(( RANDOM % 1000 + 1 )) ATTEMPTS=0 echo "Guess the secret number between 1 and 1000:" while true; do read GUESS # Check if it's an integer if [[ ! "$GUESS" =~ ^[0-9]+$ ]]; then echo "That is not an integer, guess again:" continue fi ((ATTEMPTS++)) if (( GUESS < SECRET )); then echo "It's higher than that, guess again:" elif (( GUESS > SECRET )); then echo "It's lower than that, guess again:" else # Save the game $PSQL "INSERT INTO games(user_id, guesses, secret_number) VALUES($USER_ID, $ATTEMPTS, $SECRET)" > /dev/null 2>&1 echo "You guessed it in $ATTEMPTS tries. The secret number was $SECRET. Nice job!" break fi done EOF
+__vsc_prompt_cmd_original
+chmod +x number_guess.sh
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+psql --username=freecodecamp --dbname=postgres -c "DROP DATABASE IF EXISTS number_guess; CREATE DATABASE number_guess;" > /dev/null 2>&1
+__vsc_prompt_cmd_original
+psql --username=freecodecamp --dbname=number_guess -c " CREATE TABLE users ( user_id SERIAL PRIMARY KEY, username VARCHAR(22) NOT NULL UNIQUE ); CREATE TABLE games ( game_id SERIAL PRIMARY KEY, user_id INT NOT NULL, guesses INT NOT NULL, secret_number INT NOT NULL, played_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE );" > /dev/null 2>&1
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+echo "=== Test 1: Brand new user ==="
+echo -e "AliceWonder\n500\n"
+__vsc_prompt_cmd_original
+echo -e "\n=== Test 2: Same user returns (0 games) ==="
+echo -e "AliceWonder\n500\n"
+__vsc_prompt_cmd_original
+echo -e "\n=== Test 3: Create user with game history ==="
+__vsc_prompt_cmd_original
+psql --username=freecodecamp --dbname=number_guess -c " INSERT INTO users(username) VALUES ('GameMaster') ON CONFLICT DO NOTHING; INSERT INTO games(user_id, guesses, secret_number) VALUES ((SELECT user_id FROM users WHERE username='GameMaster'), 10, 100); INSERT INTO games(user_id, guesses, secret_number) VALUES ((SELECT user_id FROM users WHERE username='GameMaster'), 5, 200); INSERT INTO games(user_id, guesses, secret_number) VALUES ((SELECT user_id FROM users WHERE username='GameMaster'), 7, 300); " > /dev/null 2>&1
+__vsc_prompt_cmd_original
+echo -e "\n=== Test 4: User with 3 games (best is 5) ==="
+echo -e "GameMaster\n500\n"
+__vsc_prompt_cmd_original
+git status
+git add number_guess.sh
+git commit -m "fix: Complete working script with all user stories"
+git log --oneline
+git branch
+git status
+cd /number_guessing_game
+git status
+git add .
+git commit -m "chore: Final project ready for GitHub"
+git log --oneline
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+cd ..
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+pg_dump -cC --inserts -U freecodecamp number_guess > number_guess.sql
+__vsc_prompt_cmd_original
+__vsc_prompt_cmd_original
+ls --color=auto -la number_guess.sql
+git init
+git add .
